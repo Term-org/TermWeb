@@ -61,9 +61,9 @@
 
     <section id="first-start">
       <h2>First start</h2>
-      <p>The first start downloads the base system (bash, coreutils, apt and friends) from the TP releases, verifies its SHA-256 checksum and unpacks it into the app's private storage. A progress screen shows the steps. This happens once per app.</p>
-      <p>If the download fails, the screen offers <strong>Retry</strong> and <strong>Use system shell</strong>. The second option opens Android's own shell so the app stays usable, but without bash and apt.</p>
-      <p>The menu entry <strong>Reinstall bootstrap</strong> deletes everything under <code>$PREFIX</code>, including packages you installed, and downloads a fresh copy. Your home folder is kept.</p>
+      <p>The first start installs the base system, a small busybox that is part of the app. There is nothing to download, so it takes a moment and works without internet. It gives you a shell (<code>ash</code>, also reachable as <code>bash</code>) and the usual tools (<code>ls</code>, <code>cat</code>, <code>tar</code> and a few hundred more). Everything else is installed later as packages.</p>
+      <p>If the installation fails, the screen shows why and offers <strong>Retry</strong> and <strong>Use system shell</strong>. The second option opens Android's own shell so the app stays usable. A message that the device refuses to run programs from the app storage means that the system blocks it, and the app cannot work on that device.</p>
+      <p>The menu entry <strong>Reinstall bootstrap</strong> deletes everything under <code>$PREFIX</code>, including packages you installed, and installs the base system again. Your home folder is kept.</p>
     </section>
 
     <section id="sessions">
@@ -397,8 +397,8 @@ tn -c remove mine</code></pre>
     <section id="troubleshooting">
       <h2>Troubleshooting</h2>
       <ul>
-        <li><strong>"Setup failed: Unable to fetch ... (HTTP 404)"</strong>: no bootstrap has been published for your app and architecture yet. Retry later or use the system shell.</li>
-        <li><strong>"Checksum mismatch"</strong>: the download was corrupted or changed. Press Retry; the archive is never unpacked when the checksum is wrong.</li>
+        <li><strong>"This device refuses to run programs from the app storage"</strong>: Android blocks running files from the private storage of the app on this device. Nothing in the app can change that.</li>
+        <li><strong>"This build does not contain the boot files"</strong>: the app was built without them. Run <code>bash scripts/boot.sh fetch</code> and build again.</li>
         <li><strong><code>tn</code> finds no packages</strong>: run <code>tn gp:update</code> first, then <code>tn doctor</code> to see whether a repository is active and the tools are present.</li>
         <li><strong>Boxes instead of icons in <code>tn</code></strong>: the font has no icon glyphs. Put a Nerd Font at <code>~/.term/term.ttf</code>, or run <code>TN_ASCII=1 tn</code> for plain text.</li>
         <li><strong>VNC does not open</strong>: make sure a server is listening on the port, for example with <code>terminal-vnc status</code>.</li>
