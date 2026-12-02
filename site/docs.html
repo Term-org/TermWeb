@@ -61,8 +61,8 @@
 
     <section id="first-start">
       <h2>First start</h2>
-      <p>The first start installs the base system, a small busybox that is part of the app. There is nothing to download, so it takes a moment and works without internet. It gives you a shell (<code>ash</code>, also reachable as <code>bash</code>) and the usual tools (<code>ls</code>, <code>cat</code>, <code>tar</code> and a few hundred more). Everything else is installed later as packages.</p>
-      <p>If the installation fails, the screen shows why and offers <strong>Retry</strong> and <strong>Use system shell</strong>. The second option opens Android's own shell so the app stays usable. A message that the device refuses to run programs from the app storage means that the system blocks it, and the app cannot work on that device.</p>
+      <p>The app brings <code>tn</code>, the package manager. On the first start it downloads the base system from the TP repository: <code>bash</code>, <code>coreutils</code>, <code>tar</code>, <code>ncurses</code>, <code>curl</code>, <code>wget</code> and the libraries they need. This needs an internet connection and only happens once.</p>
+      <p>The screen shows which package is being installed. A package that cannot be installed does not stop the others; install it later with <code>tn &lt;package&gt;:install</code>. If <code>bash</code> itself fails, the screen shows why and offers <strong>Retry</strong> and <strong>Use system shell</strong>. The second option opens Android's own shell so the app stays usable.</p>
       <p>The menu entry <strong>Reinstall bootstrap</strong> deletes everything under <code>$PREFIX</code>, including packages you installed, and installs the base system again. Your home folder is kept.</p>
     </section>
 
